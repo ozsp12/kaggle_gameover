@@ -1,0 +1,84 @@
+{
+  "competition": "jigsaw-unintended-bias-in-toxicity-classification",
+  "metric": "Jigsaw Bias AUC",
+  "higher_is_better": true,
+  "train": 1624372,
+  "dev_size": 90299,
+  "selection": {
+    "N": 539,
+    "chosen": "linear3_pair5_nonlinear2",
+    "dev": 0.929670643090899,
+    "r4": 0.9261826263950779
+  },
+  "internal": {
+    "r4": [
+      0.9249699395036517,
+      [
+        0.9619857660278116,
+        0.8760461295093749,
+        0.9143691188235763,
+        0.9474787436538437
+      ]
+    ],
+    "chosen": [
+      0.9286981887277075,
+      [
+        0.9636538376587788,
+        0.8806904184178546,
+        0.9236857967465864,
+        0.9467627020876102
+      ]
+    ],
+    "rows": 90203
+  },
+  "test": {
+    "score": 0.9292817816528638,
+    "auc": 0.9656669212384631,
+    "components": [
+      0.876065250231157,
+      0.9284053489407373,
+      0.9469896062010975
+    ],
+    "n": 97320,
+    "freeze_sha256": "44fcee78dfd0f9a90f342fa85f91e40c325d81d99cb0559cd57a1c7049cf758c",
+    "sensitivity": {
+      "n": 95652,
+      "score": 0.9288765070583006,
+      "auc": 0.9651979868139957,
+      "components": [
+        0.8759692152056934,
+        0.9278091617880001,
+        0.9465296644255132
+      ],
+      "scope": "Normalized text absent from the original 2019 training set. Not directly comparable to the official score."
+    },
+    "sensitivity_joint": {
+      "n": 95651,
+      "score": 0.9288762535955394
+    },
+    "paired": {
+      "r5": 0.9292817816528638,
+      "r4": 0.9260418367194698,
+      "difference": 0.003239944933393968,
+      "se": 0.0006211103333082525,
+      "lower": 0.002022591049684124,
+      "upper": 0.004457298817103812,
+      "clusters": 96747
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "torch": "2.9.1+cpu",
+    "lightgbm": "4.7.0"
+  },
+  "sha256": {
+    "pred.csv.gz": "879bd63ef5095a6b64edc7bc6bf0ed7500cea7ad0383591ed16f05f7c77aeb6d",
+    "validation.csv": "f494e50cfcab7c1e69a3c4c165e55725ec7411aa5f07ac11e09a190fc66091c0",
+    "overlap.csv": "54a25ce69dbb87045fce8161021fee44004badd6986a600edcd349b403d3745b",
+    "pred.csv": "d378edbfcceb2371107ec55958b93e92a82a4eda22003abfa958a580f7a2e33b"
+  }
+}

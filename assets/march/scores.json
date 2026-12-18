@@ -1,0 +1,128 @@
+{
+  "2025": {
+    "sha256": "faccc323a7ba51e2eff46edee037604551e579b5427916a3f75ac11ef5869237",
+    "pairs": 131407,
+    "n": 126,
+    "Brier": 0.11575904580739825,
+    "previous": 0.11761925293011799,
+    "mean_change": {
+      "average": -0.001860207122719741,
+      "low": -0.005327396740848734,
+      "high": 0.0013396244723557849,
+      "p_smaller": 0.86496,
+      "p_equal": 0.0
+    },
+    "modified": 126,
+    "M": {
+      "n": 63,
+      "Brier": 0.13830212435200434,
+      "previous": 0.13909631661284816,
+      "improved": 21,
+      "worse": 42
+    },
+    "W": {
+      "n": 63,
+      "Brier": 0.09321596726279215,
+      "previous": 0.09614218924738784,
+      "improved": 34,
+      "worse": 29
+    },
+    "public": {
+      "url": "https://www.kaggle.com/code/modeh7/final-solution-ncaa-2025?scriptVersionId=233128800",
+      "sha256_data": "ba03397293e9fc4dcd1c419b69b6d54c1f89e85812c9a8b22253861a30edacee",
+      "brier_public": 0.10411535414893651,
+      "delta_vs_official": -1.518983941406482e-08,
+      "official": 0.10411536933877592,
+      "scope": "Previsões públicas usadas só após a avaliação. O placar geral usa sempre a nota privada oficial. A previsão publicada em 2025 é uma aproximação da submissão privada, com seis casas decimais."
+    },
+    "paired": {
+      "R4_champ": {
+        "wins": 6467,
+        "tie": 0,
+        "freq": 0.032335,
+        "delta": 0.01350389878118149,
+        "low": -0.0007980979478766341,
+        "high": 0.028015413252202095
+      },
+      "R5_champ": {
+        "wins": 8255,
+        "tie": 0,
+        "freq": 0.041275,
+        "delta": 0.011643691658461743,
+        "low": -0.0014960459737952908,
+        "high": 0.024742483459043244
+      },
+      "R5_R4": {
+        "wins": 172992,
+        "tie": 0,
+        "freq": 0.86496,
+        "delta": -0.001860207122719741,
+        "low": -0.0053273967408487425,
+        "high": 0.0013396244723557578
+      }
+    }
+  },
+  "2026": {
+    "sha256": "d153b69cd916576cfef5eafe670a3ca502ca8f0242ff0b5a21dd1ab96439a730",
+    "pairs": 132133,
+    "n": 126,
+    "Brier": 0.12399777876456508,
+    "previous": 0.1261803122907514,
+    "mean_change": {
+      "average": -0.002182533526186318,
+      "low": -0.005351915403670151,
+      "high": 0.0008048280351163036,
+      "p_smaller": 0.922195,
+      "p_equal": 0.0
+    },
+    "modified": 126,
+    "M": {
+      "n": 63,
+      "Brier": 0.14237702962973703,
+      "previous": 0.14522430878141676,
+      "improved": 20,
+      "worse": 43
+    },
+    "W": {
+      "n": 63,
+      "Brier": 0.10561852789939309,
+      "previous": 0.10713631580008612,
+      "improved": 37,
+      "worse": 26
+    },
+    "public": {
+      "url": "https://github.com/harrisonhoran/kaggle-march-mania-2026-1st-place/tree/c4db013f88cf14a036ed4881bbffb05845f5bcd1",
+      "sha256_data": "41117ea262db6a1ec6a8066b8a69efe7e266f64ba3c3e40b9596db0455b87532",
+      "brier_public": 0.10974543345557179,
+      "delta_vs_official": -1.1102230246251565e-16,
+      "official": 0.1097454334555719,
+      "scope": "Previsões públicas usadas só após a avaliação. O placar geral usa sempre a nota privada oficial. A previsão publicada em 2025 é uma aproximação da submissão privada, com seis casas decimais."
+    },
+    "paired": {
+      "R4_champ": {
+        "wins": 6625,
+        "tie": 0,
+        "freq": 0.033125,
+        "delta": 0.016434878835179613,
+        "low": -0.0010947138604451916,
+        "high": 0.035053420206114815
+      },
+      "R5_champ": {
+        "wins": 8951,
+        "tie": 0,
+        "freq": 0.044755,
+        "delta": 0.014252345308993294,
+        "low": -0.0020714894262480587,
+        "high": 0.031640063447741944
+      },
+      "R5_R4": {
+        "wins": 184439,
+        "tie": 0,
+        "freq": 0.922195,
+        "delta": -0.002182533526186318,
+        "low": -0.005351915403670152,
+        "high": 0.0008048280351162947
+      }
+    }
+  }
+}

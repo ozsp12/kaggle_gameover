@@ -1,0 +1,56 @@
+{
+  "train_days": 1941,
+  "test_days": 28,
+  "series": 30490,
+  "total_series": 42840,
+  "results": [
+    {
+      "slug": "m5-forecasting-accuracy",
+      "metric": "WRMSSE",
+      "method": "bottomup",
+      "score": 0.505858512282,
+      "winner": "YeonJun IN_STU",
+      "winner_score": 0.5204381930360326,
+      "submission_id": 16336973,
+      "reduction_pct": 2.801424059402799
+    },
+    {
+      "slug": "m5-forecasting-uncertainty",
+      "metric": "WSPL",
+      "method": "calendar_residuals_nbinom",
+      "score": 0.14303170820963165,
+      "winner": "Everyday Low SPLices",
+      "winner_score": 0.15420027967092634,
+      "submission_id": 16352673,
+      "reduction_pct": 7.242899614144124
+    }
+  ],
+  "sources": {
+    "official": "https://www.kaggle.com/datasets/kaggle/meta-kaggle",
+    "accuracy": "https://github.com/Nixtla/m5-forecasts",
+    "workbook": "https://github.com/Mcompetitions/M5-methods"
+  },
+  "sha256": {
+    "m5/src/llm_categories.csv": "449e3ea9b599d1b2ae95ee57316ac87ad20d6895afaac1e1f48c9a99c4cc0e3e",
+    "m5/src/llm_states.csv": "52f00f8a83ce45302888b29b58831db7955392dbf7060ac2e9b061762c577805",
+    "m5/src/forecast.py": "8b0c5e1f02f551cd63d58018725b6767e9f33a25175497670e6a7a713adefeff",
+    "m5/src/bottomup.py": "bdb4f38d73627cec065c5aed91f69fde7cc61272b1aceb4c54efe0be1c757da0",
+    "m5/src/category_context.py": "d198db1c481b7cb7ed3838b3e2ad12db7ae7d6cc6cda19f3e2e6c3a59d8061a0",
+    "m5/src/prepare.py": "46576c2a4eae0248f82e5af52d6e9c3ee18584c432cdf873e2eb59c56978008c",
+    "m5/results/forecasts.npz": "a361a157903f7403d29d71118ab82ba02edc2fd0a9dba5d5158aac5e9d607e87",
+    "m5/results/M5_previsoes.csv": "6bd30bb8c3c9dc1f3ecf6e0f076d9860ceb2d55cf5f68f3938aea0ae0f1ccd0c",
+    "comp/m5u/fit.py": "051ab4fafb506c77ebad990f70d9f2b736dca61b5691534288ddd0d2a31cac7d",
+    "comp/m5u/quantiles1.npy": "7db6fea73979969b1d9505f8398b9b38ed3737826a91942c216ced3573bca3c7",
+    "comp/m5u/quantiles2.npy": "e302eac81c4fd78bb5f5217fcb060fc01da21e0bc159a4e8562369f7b8b506bc",
+    "comp/m5u/quantiles3.npy": "1a70fe17f72f4afab719eaa061fe597dc88c6a759e74f61a4af4ac86be4eb2b5",
+    "comp/m5u/quantiles4.npy": "8a4d432c31aece6d90e0293c226ee7250997414821ce2deccafb2529e6032845",
+    "comp/m5u/quantiles5.npy": "5a877fdb2af924507e25bcfba77f6b952dd6a548d6bcab6375ec29ad66236868",
+    "comp/m5u/quantiles6.npy": "766f60079eec8338f8c087b8f61384192694e2f2f660b2dcf05453b352a72f33",
+    "comp/m5u/quantiles7.npy": "2c8754f3e3b27af44c341df146da1369cb8c6c0ec7afc5115fa94ca04312a6b2",
+    "comp/m5u/quantiles8.npy": "663c63b450dad18279335aef480d4c143ca35c3911ac56b5396ea2a32f3051d6",
+    "comp/m5u/quantiles9.npy": "08151326f57b9109d1af038fdd96f3a811fb7c96dd7a16b3db81efac7192acf2",
+    "comp/m5u/quantiles10.npy": "6696fec96701929f9acefd2081dd3d0170ffe838e1ac557c0c94740d21e7de5a",
+    "comp/m5u/quantiles11.npy": "12e0b0c6ba049038ec98be513a3c8062d8a753dc1ed1a9df514a320c5203fab2",
+    "comp/m5u/quantiles12.npy": "4d00a2b36d5b54e42a6ce838838bdbf4a4458a409974b1e73ff6a1720afe7820"
+  }
+}

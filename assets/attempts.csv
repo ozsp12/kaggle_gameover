@@ -1,0 +1,37 @@
+round,slug,metric,direction,score,champion,advantage_pct,result
+1,m5-forecasting-accuracy,WRMSSE,min,0.505858512282,0.5204381930360326,2.801424059,melhor
+1,m5-forecasting-uncertainty,WSPL,min,0.14303170820963165,0.15420027967092634,7.242899614,melhor
+1,higgs-boson,AMS,max,3.796567539593953,3.805812461763439,-0.242915863,pior
+1,jigsaw-unintended-bias-in-toxicity-classification,Jigsaw Bias AUC,max,0.8904585965985252,0.9473492920829027,-6.005250224,pior
+1,march-machine-learning-mania-2025,Brier score,min,0.11509143268975568,0.10411536933877592,-10.542212375,pior
+1,march-machine-learning-mania-2026,Brier score,min,0.12995073583233407,0.1097454334555719,-18.411064352,pior
+1,santas-stolen-sleigh,WRW,min,12450986526.247671,12384507107.545471,-0.536795030,pior
+1,traveling-santa-2018-prime-paths,Distância penalizada,min,1533917.8928710571,1513747.3606311083,-1.332490002,pior
+1,santa-workshop-tour-2019,Custo total,min,68934.61145133396,68888.04343194816,-0.067599567,pior
+1,santa-2025,∑ (Lₙ² / n),min,74.11350952870797,68.78123511930004,-7.752513313,pior
+2,higgs-boson,AMS,max,3.882502334817482,3.805812461763439,2.015072309,melhor
+2,jigsaw-unintended-bias-in-toxicity-classification,Jigsaw Bias AUC,max,0.9194841340374217,0.9473492920829027,-2.941381630,pior
+2,march-machine-learning-mania-2025,Brier score,min,0.11760346058602097,0.10411536933877592,-12.954947317,pior
+2,march-machine-learning-mania-2026,Brier score,min,0.12770594539943672,0.1097454334555719,-16.365612106,pior
+2,santas-stolen-sleigh,WRW,min,12407846625.22784,12384507107.545471,-0.188457380,pior
+2,traveling-santa-2018-prime-paths,Distância penalizada,min,1515141.1075265706,1513747.3606311083,-0.092072623,pior
+2,santa-workshop-tour-2019,Custo total,min,68888.04343194816,68888.04343194816,0.000000000,empate
+2,santa-2025,∑ (Lₙ² / n),min,70.12735633913331,68.78123511930004,-1.957105332,pior
+3,jigsaw-unintended-bias-in-toxicity-classification,Jigsaw Bias AUC,max,0.9201551544396072,0.9473492920829027,-2.870550268,pior
+3,march-machine-learning-mania-2025,Brier score,min,0.11225783009997996,0.10411536933877592,-7.820613626,pior
+3,march-machine-learning-mania-2026,Brier score,min,0.1269485736761917,0.1097454334555719,-15.675495261,pior
+3,santas-stolen-sleigh,WRW,min,12402365842.580544,12384507107.545471,-0.144202227,pior
+3,traveling-santa-2018-prime-paths,Distância penalizada,min,1514965.8420698547,1513747.3606311083,-0.080494372,pior
+3,santa-2025,∑ (Lₙ² / n),min,70.01282355018192,68.78123511930004,-1.790587838,pior
+4,jigsaw-unintended-bias-in-toxicity-classification,Jigsaw Bias AUC,max,0.9260418367194698,0.9473492920829027,-2.249165703,pior
+4,march-machine-learning-mania-2025,Brier score,min,0.11761925293011799,0.10411536933877592,-12.970115437,pior
+4,march-machine-learning-mania-2026,Brier score,min,0.1261803122907514,0.1097454334555719,-14.975455759,pior
+4,santas-stolen-sleigh,WRW,min,12400811071.24285,12384507107.545471,-0.131648063,pior
+4,traveling-santa-2018-prime-paths,Distância penalizada,min,1514747.8983835848,1513747.3606311083,-0.066096746,pior
+4,santa-2025,∑ (Lₙ² / n),min,69.92849339917281,68.78123511930004,-1.667981504,pior
+5,jigsaw-unintended-bias-in-toxicity-classification,Jigsaw Bias AUC,max,0.9292817816528638,0.9473492920829027,-1.907164610,pior
+5,march-machine-learning-mania-2025,Brier score,min,0.11575904580739825,0.10411536933877592,-11.183436742,pior
+5,march-machine-learning-mania-2026,Brier score,min,0.12399777876456508,0.1097454334555719,-12.986731985,pior
+5,santas-stolen-sleigh,WRW,min,12399628213.941694,12384507107.545471,-0.122096958,pior
+5,traveling-santa-2018-prime-paths,Distância penalizada,min,1514653.6741581073,1513747.3606311083,-0.059872179,pior
+5,santa-2025,∑ (Lₙ² / n),min,69.68832272359778,68.78123511930004,-1.318800982,pior

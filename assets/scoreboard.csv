@@ -1,0 +1,11 @@
+slug,competition,metric,direction,winner,submission,champion,score,last_round,advantage_pct,result,url
+m5-forecasting-accuracy,M5 Forecasting – Accuracy,WRMSSE,min,YeonJun IN_STU,16336973,0.5204381930360326,0.505858512282,1,2.801424059,melhor,https://www.kaggle.com/c/m5-forecasting-accuracy
+m5-forecasting-uncertainty,M5 Forecasting – Uncertainty,WSPL,min,Everyday Low SPLices,16352673,0.15420027967092634,0.14303170820963165,1,7.242899614,melhor,https://www.kaggle.com/c/m5-forecasting-uncertainty
+higgs-boson,Higgs Boson Machine Learning Challenge,AMS,max,Gábor Melis,963526,3.805812461763439,3.882502334817482,2,2.015072309,melhor,https://www.kaggle.com/c/higgs-boson
+jigsaw-unintended-bias-in-toxicity-classification,Jigsaw Unintended Bias in Toxicity Classification,Jigsaw Bias AUC,max,[ods.ai] Toxiciology,11857163,0.9473492920829027,0.9292817816528638,5,-1.907164610,pior,https://www.kaggle.com/c/jigsaw-unintended-bias-in-toxicity-classification
+march-machine-learning-mania-2025,March Machine Learning Mania 2025,Brier score,min,mohammad odeh,43555766,0.10411536933877592,0.11575904580739825,5,-11.183436742,pior,https://www.kaggle.com/c/march-machine-learning-mania-2025
+march-machine-learning-mania-2026,March Machine Learning Mania 2026,Brier score,min,harry,51045731,0.1097454334555719,0.12399777876456508,5,-12.986731985,pior,https://www.kaggle.com/c/march-machine-learning-mania-2026
+santas-stolen-sleigh,Santa’s Stolen Sleigh,WRW,min,Potassium cyanide,2416479,12384507107.545471,12399628213.941694,5,-0.122096958,pior,https://www.kaggle.com/c/santas-stolen-sleigh
+traveling-santa-2018-prime-paths,Traveling Santa 2018 – Prime Paths,Distância penalizada,min,Prime Mover,9760367,1513747.3606311083,1514653.6741581073,5,-0.059872179,pior,https://www.kaggle.com/c/traveling-santa-2018-prime-paths
+santa-workshop-tour-2019,Santa’s Workshop Tour 2019,Custo total,min,felixoneberlin,13536446,68888.04343194816,68888.04343194816,2,0.000000000,empate,https://www.kaggle.com/c/santa-workshop-tour-2019
+santa-2025,Santa 2025 – Christmas Tree Packing Challenge,∑ (Lₙ² / n),min,Jeroen Cottaar,50119062,68.78123511930004,69.68832272359778,5,-1.318800982,pior,https://www.kaggle.com/c/santa-2025

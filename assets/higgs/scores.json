@@ -1,0 +1,32 @@
+{
+  "r1": {
+    "private_score": 3.796567539593953,
+    "second_check": 3.796567539593916,
+    "selected": 67147,
+    "s": 225.02110833467134,
+    "b": 3428.6746052845738,
+    "private_n": 450000,
+    "training_n": 250000,
+    "submission_sha256": "393536bdee5b930c1605301cb124c7d9a80b118215a8da308b559d09fc033b4a",
+    "fraction": 0.149
+  },
+  "r2": {
+    "private_score": 3.882502334817482,
+    "second_check": 3.8825023348175183,
+    "selected": 68111,
+    "s": 219.93102667977675,
+    "b": 3126.370529636983,
+    "private_n": 450000,
+    "training_n": 250000,
+    "submission_sha256": "8a0a76cd27041cfdcf6918c1945e0dc811be03d4c6e453fcbfde6d184a7ead06",
+    "fraction": 0.1512
+  },
+  "predictions_sha256": "cbb8711a91c5b42e3a18fd494ea39a737b0889b763c36592fc3ee93a9a455c8f",
+  "competition": "https://www.kaggle.com/competitions/higgs-boson",
+  "source": "https://doi.org/10.7483/OPENDATA.ATLAS.ZBP2.M5T8",
+  "metric": "AMS",
+  "b_reg": 10,
+  "winner": "Gábor Melis",
+  "winner_score": 3.805812461763439,
+  "winner_submission_id": 963526
+}

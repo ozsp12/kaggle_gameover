@@ -1,0 +1,36 @@
+{
+  "competition": "Santa\u2019s Workshop Tour 2019",
+  "metric": "Preference + accounting penalty",
+  "preference": 62868,
+  "accounting": "6020.043431948157774515930004352135830192921944480793318644896344934122",
+  "total": "68888.04343194815777451593000435213583019292194448079331864489634493412",
+  "total_float": 68888.04343194816,
+  "families": 5000,
+  "people": 21003,
+  "minimum": 125,
+  "maximum": 300,
+  "counts": [
+    4019,
+    737,
+    201,
+    39,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "champion": {
+    "Slug": "santa-workshop-tour-2019",
+    "TeamId": "4038967",
+    "TeamName": "felixoneberlin",
+    "SubmissionId": "13536446",
+    "PrivateScoreLeaderboardDisplay": "68888.04",
+    "PrivateScoreFullPrecision": "68888.04343194816"
+  },
+  "exact_float_match": true,
+  "file": "selected.csv",
+  "sha256": "ac5ed6b32ea04faea89d0167e2588f447d8a9e1f57c1763516dc67c83dca4e43"
+}

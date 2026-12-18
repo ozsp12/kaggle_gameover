@@ -1,0 +1,32 @@
+{
+  "M": {
+    "division": "M",
+    "base": 5,
+    "component": "price_region0",
+    "weight": 0.3,
+    "mode": "logit",
+    "Brier": 0.19080014817988833,
+    "logloss": 0.559858764267932,
+    "eligible": true,
+    "n": 314,
+    "n_candidates": 752,
+    "old_Brier": 0.1913813800796337,
+    "old_logloss": 0.5611852154198487,
+    "years_improved": 2
+  },
+  "W": {
+    "division": "W",
+    "base": 5,
+    "component": "full_win40",
+    "weight": 0.2,
+    "mode": "logit",
+    "Brier": 0.13378890064637247,
+    "logloss": 0.40758022624855755,
+    "eligible": true,
+    "n": 315,
+    "n_candidates": 427,
+    "old_Brier": 0.13449318051779158,
+    "old_logloss": 0.409011536851934,
+    "years_improved": 4
+  }
+}

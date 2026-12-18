@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.pkl
+*.pt
+.venv/
+.env
+kaggle.json
+/data/
+/build/
+/runs/
+/src/packing/search
+/src/packing/exact
+.DS_Store
