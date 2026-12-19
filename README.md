@@ -8,6 +8,8 @@ A comparação com os campeões terminou com **três notas superiores, um empate
 
 [Relatório em PNG](assets/Kaggle_rodada_5.png) · [Placar em CSV](assets/scoreboard.csv) · [Histórico das 36 avaliações](assets/attempts.csv) · [Código](src/) · [Resultados por modelo](assets/)
 
+[Resumo do projeto](contexto/README.md) · [Protocolo das rodadas](contexto/SKILL.md) · [Pedido de parecer ao Claude](contexto/resumo_para_claude.md)
+
 ## Resultados
 
 A comparação usa a última tentativa registrada em cada competição. A coluna R informa a rodada de origem da nota. As setas indicam a direção de melhora. A classificação usa a precisão disponível antes do arredondamento da tabela.
