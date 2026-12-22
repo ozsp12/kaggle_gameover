@@ -2,6 +2,12 @@
 
 Em que condições um processo de modelagem assistido por um modelo de linguagem consegue igualar ou superar a pontuação vencedora de uma competição do Kaggle? Este repositório acompanha cinco rodadas em dez competições de previsão, classificação e otimização. Os experimentos combinam algoritmos estatísticos, redes neurais, programação matemática e busca combinatória.
 
+O objetivo do experimento é investigar quanto da execução técnica de projetos complexos de ciência de dados pode ser delegado a um agente de IA. O pesquisador, embora tenha experiência em machine learning, formulou deliberadamente instruções em linguagem comum, como se fosse um usuário leigo, sem prescrever arquiteturas ou algoritmos. O agente escolheu os métodos, implementou o código, executou as avaliações e refinou as soluções conforme os pedidos de novas tentativas. Foram 36 avaliações registradas em cinco rodadas.
+
+Exemplo de instrução que resume a proposta: “Procure dez grandes desafios do Kaggle, tente superar os vencedores, documente os métodos e apresente os resultados.”
+
+**[Relatório executivo (PDF, 2 páginas)](docs/Kaggle_Game_Over_Short_Report.pdf)** · [Versão em Markdown](docs/Kaggle_Game_Over_Short_Report.md)
+
 **Rodada 5 · 17 de dezembro de 2026**
 
 A comparação com os campeões terminou com **três notas superiores, um empate e seis notas inferiores**. As seis tentativas da última rodada melhoraram em relação à quarta. Em Prime Paths, nosso custo ficou apenas 0,05987% acima do vencedor.
@@ -78,7 +84,7 @@ O retreino e as buscas completas têm requisitos próprios. M5 e Higgs incluem e
 
 **Unidade de análise.** Uma tentativa corresponde à avaliação de uma solução escolhida em uma competição e rodada. As tabelas de validação registram separadamente os candidatos avaliados durante a seleção. A [evolução do placar](assets/rounds.csv) separa novas tentativas de notas mantidas. Foram dez avaliações na R1, oito na R2 e seis em cada uma das três rodadas seguintes. Por exemplo, em March Mania 2025 a R3 obteve Brier de 0,112258 e a R5 obteve 0,115759. O placar mantém a R5, mesmo com erro maior.
 
-**Seleção e generalização.** Em M5 Accuracy, o melhor dos seis candidatos foi identificado na própria janela de avaliação. O LightGBM sem ajuste do modelo de linguagem obteve WRMSSE de 0,505859. A versão híbrida integral obteve 0,533909. A vantagem observada nessa tarefa não pode ser atribuída ao ajuste do modelo de linguagem. M5 Uncertainty reutiliza as médias da previsão pontual, o que torna os dois resultados dependentes.
+**Seleção e generalização.** Em M5 Accuracy, o melhor dos seis candidatos foi identificado na própria janela de avaliação. O LightGBM sem ajuste do modelo de linguagem obteve WRMSSE de 0,505859. A versão híbrida integral obteve 0,533909. A vantagem observada nessa tarefa não pode ser atribuída ao ajuste do modelo de linguagem. Se o arquivo de previsão híbrida exportado for tomado como referência do projeto, o placar alternativo fica em **duas notas superiores, um empate e sete inferiores**. O relatório executivo apresenta ambas as interpretações. M5 Uncertainty reutiliza as médias da previsão pontual, o que torna os dois resultados dependentes.
 
 Em Jigsaw e March Mania, as previsões da R5 foram fixadas antes do cálculo das notas finais. Os resultados das rodadas anteriores já eram conhecidos. No basquete, o bootstrap pareado reamostra os mesmos jogos para todos os modelos, com 200 mil réplicas por edição. A R5 superou as previsões públicas dos campeões em 4,13% das réplicas de 2025 e em 4,48% das de 2026. Os intervalos de 95% da diferença de Brier entre R5 e R4 incluem zero nos dois anos. Essas frequências são condicionais aos jogos observados.
 
