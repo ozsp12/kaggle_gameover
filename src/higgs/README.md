@@ -1,38 +1,38 @@
 # Higgs Boson Machine Learning Challenge
 
-O [desafio do ATLAS](https://www.kaggle.com/competitions/higgs-boson) pede separar eventos de sinal e de fundo a partir de 30 observáveis. A métrica é a significância mediana aproximada (AMS). Para os eventos classificados como sinal, $s$ e $b$ somam os pesos de sinal verdadeiro e fundo, respectivamente.
+The [ATLAS challenge](https://www.kaggle.com/competitions/higgs-boson) asks participants to separate signal from background events using 30 observables. Its metric is approximate median significance (AMS). For events selected as signal, $s$ and $b$ sum the true signal and background weights, respectively.
 
 $$
 \mathrm{AMS}=\sqrt{2\left[(s+b+10)\log\left(1+\frac{s}{b+10}\right)-s\right]}.
 $$
 
-| Modelo | Fração selecionada entre os 550 mil candidatos | AMS em validação | AMS privada |
+| Model | Fraction selected among 550,000 candidates | Validation AMS | Private AMS |
 |---|---:|---:|---:|
-| R1 · LightGBM e perceptron multicamadas | 14,90% | 3,740936 | 3,796568 |
-| R2 · LightGBM e duas redes com simetrias cinemáticas | 15,12% | 3,853174 | 3,882502 |
+| R1: LightGBM and multilayer perceptron | 14.90% | 3.740936 | 3.796568 |
+| R2: LightGBM and two networks with kinematic symmetries | 15.12% | 3.853174 | 3.882502 |
 
-Em R2, uma rede estima dez grupos de simulação inferidos dos pesos de treino e a outra estima duas classes. Ambas usam reflexões dos eixos e três estados de treinamento. Uma regressão logística regularizada combina os escores com o LightGBM da R1. O corte final combina a mediana de cinco máximos de AMS suavizada com o corte anterior, que recebe peso de 20%.
+In R2, one network estimates ten simulation groups inferred from training weights and the other estimates two classes. Both use axis reflections and three training checkpoints. Regularised logistic regression combines their scores with R1 LightGBM. The final threshold combines the median of five smoothed AMS maxima with the previous threshold, which receives a 20% weight.
 
-A seleção usou predições fora de cinco dobras estratificadas dos 250 mil eventos de treino. Os resultados de validação são internos. O ajuste da mistura e do corte reutilizou essas previsões. Na R1 a transformação quantílica também usou todos os atributos de treino antes das dobras. O resultado privado da R1 já era conhecido durante o desenho da R2. A nota final de cada rodada usa os 450 mil eventos `KaggleSet=v`, com `KaggleWeight`.
+Selection used out-of-fold predictions from five stratified folds of 250,000 training events. Validation scores are internal. Mixture and threshold adjustment reused these predictions. In R1, the quantile transformation also used all training features before splitting the folds. The R1 private score was known when designing R2. Each round's final score uses the 450,000 events with `KaggleSet=v` and `KaggleWeight`.
 
-## Verificação
+## Verification
 
-A partir da raiz, o primeiro comando usa apenas a biblioteca padrão. O segundo reavalia as classificações evento a evento com o arquivo [CERN Open Data, registro 328](https://opendata.cern.ch/record/328) em seu formato original.
+From the root, the first command uses only the standard library. The second reevaluates event-level classifications with [CERN Open Data, record 328](https://opendata.cern.ch/record/328) in its original format.
 
 ```bash
 python src/higgs/check.py
 python src/higgs/check.py --data data/atlas-higgs-challenge-2014-v2.csv.gz
 ```
 
-Em [assets/higgs](../../assets/higgs), `predictions.csv.gz` guarda as decisões de ambos os modelos. O intervalo de `EventId` é 350000–899999. Um valor 1 indica sinal. A ausência de um identificador significa fundo em ambas as rodadas. Essa representação preserva a AMS, mas omite a ordenação interna (`RankOrder`). `scores.json` contém os pesos somados, as notas privadas e os hashes dos CSVs originais. `validation.csv` compara seis candidatos pelo corte de cada rodada. A área sob a curva ROC e a AMS usam os pesos originais. A perda logarítmica usa pesos normalizados pela média em cada classe. `spec.json` registra a mistura e o corte da R2.
+In [assets/higgs](../../assets/higgs), `predictions.csv.gz` stores both models' decisions. The `EventId` range is 350000–899999. A value of 1 denotes signal; an absent identifier denotes background in both rounds. This representation preserves AMS but omits the internal ordering (`RankOrder`). `scores.json` contains summed weights, private scores and original CSV hashes. `validation.csv` compares six candidates at each round's threshold. ROC AUC and AMS use original weights. Log loss uses weights normalised by their class mean. `spec.json` records the R2 mixture and threshold.
 
-## Treino completo em CPU
+## Full CPU training
 
 ```bash
 python -m pip install -r src/higgs/requirements.txt
 python src/higgs/run.py --data data/atlas-higgs-challenge-2014-v2.csv.gz --work work/higgs
 ```
 
-Use Python 3.12 e um diretório de saída novo. `run.py` treina a R1, reutiliza as árvores para a R2 e verifica a inferência da primeira dobra. Em seguida grava as previsões e registra os hashes SHA-256 antes da avaliação privada. O comando produz os relatórios em `work/higgs/assets` e mantém os modelos em `work/higgs/r1` e `work/higgs/r2`. Os arquivos de modelo são locais e devem ser gerados pelo próprio treino. A aritmética de ponto flutuante pode variar entre processadores e versões das bibliotecas.
+Use Python 3.12 and a new output directory. `run.py` trains R1, reuses the trees for R2, and verifies inference on the first fold. It then saves predictions and records SHA-256 hashes before private evaluation. Reports are written to `work/higgs/assets`; models remain in `work/higgs/r1` and `work/higgs/r2`. Model files are local and must be generated by training. Floating-point arithmetic may vary across processors and library versions.
 
-**Referência** · ATLAS Collaboration (2014). *Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014*. CERN Open Data Portal. [DOI 10.7483/OPENDATA.ATLAS.ZBP2.M5T8](https://doi.org/10.7483/OPENDATA.ATLAS.ZBP2.M5T8).
+**Reference.** ATLAS Collaboration (2014). *Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014*. CERN Open Data Portal. [DOI 10.7483/OPENDATA.ATLAS.ZBP2.M5T8](https://doi.org/10.7483/OPENDATA.ATLAS.ZBP2.M5T8).

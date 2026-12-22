@@ -61,7 +61,7 @@ def main():
         check(render(rows) == (ASSETS / name).read_bytes(), f'{name} differs from archived results')
     crosscheck(expected['scoreboard.csv'])
     check(len(expected['attempts.csv']) == 36, 'Incomplete history')
-    print(f'OK | {len(manifest)} arquivos, 36 tentativas, 10 notas conferidas.', flush=True)
+    print(f'OK | {len(manifest)} files, 36 attempts, 10 scores verified.', flush=True)
     options = {}
     if args.data:
         d = args.data.resolve()
@@ -79,7 +79,7 @@ def main():
         print(f'\n[{module}]', flush=True)
         subprocess.run([sys.executable, '-B', ROOT / 'src' / module / 'check.py',
                         *options.get(module, ())], cwd=ROOT, check=True)
-    print('\nOK | 7 módulos conferidos.')
+    print('\nOK | 7 modules verified.')
 
 
 if __name__ == '__main__':

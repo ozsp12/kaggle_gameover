@@ -45,4 +45,4 @@ These are retrospective local scores, not official Kaggle ranks. In M5 Accuracy 
 
 The agent produced competitive solutions and improved all six tasks revisited in the final round. However, it did not match or exceed every champion. Previous test feedback was available for several tasks, and the two retail results share a forecasting model. The experiment demonstrates technical delegation; it does not establish that a novice user would achieve the same results.
 
-Project files: [Kaggle Game Over](https://github.com/ozsp12/kaggle_gameover). Leaderboard source: [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle).
+Project files: [Kaggle Game Over](https://github.com/ozsp12/project_kaggle_gameover). Leaderboard source: [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle).

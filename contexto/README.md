@@ -1,20 +1,20 @@
-# Kaggle Game Over | Contexto do projeto
+# Kaggle Game Over | Project background
 
-**Quanto da modelagem um pesquisador consegue delegar a um agente de inteligência artificial usando pedidos em linguagem comum?** O projeto acompanha as decisões de um agente que escreve código, executa modelos e compara os resultados locais com as pontuações vencedoras de dez competições do Kaggle.
+**How much modelling can a researcher delegate to an AI agent using everyday language?** The project follows an agent writing code, running models and comparing local scores with the winners of ten Kaggle competitions.
 
-O pesquisador tem experiência em aprendizado de máquina e simulou um usuário leigo. Deixou a escolha dos algoritmos a cargo do agente, mas decidiu quando insistir, exigiu rigor científico e solicitou análises específicas, como o *bootstrap*. O histórico permite estudar a divisão do trabalho nessa interação. Para estimar o desempenho de usuários iniciantes, seria preciso observá-los diretamente.
+The researcher has machine-learning experience and simulated a novice user. The choice of algorithms was delegated, but the researcher decided when to continue, demanded scientific rigour and requested specific analyses such as bootstrap. The history allows investigation of the division of labour in this interaction. Actual novices would have to be observed to estimate their performance.
 
-## Como retomar o trabalho
+## Resuming the work
 
-- Para conduzir uma rodada, auditar resultados ou atualizar a documentação, siga o [protocolo de execução](SKILL.md).
-- Para solicitar uma avaliação científica externa, use o [resumo preparado para o Claude](resumo_para_claude.md). O documento de 18 de dezembro de 2026 registra as evidências e as perguntas para o revisor. O parecer permanece pendente.
-- Para conferir números e métodos, consulte o [relatório completo](../README.md), o [código](../src/) e as [saídas dos modelos](../assets/).
+- To conduct a round, audit results or update documentation, follow the [execution protocol](SKILL.md).
+- For external scientific review, use the [brief prepared for Claude](resumo_para_claude.md). The document of 18 December 2026 records the evidence and reviewer questions. The review remains pending.
+- For figures and methods, consult the [technical documentation](../README.md), [code](../src/) and [model outputs](../assets/).
 
-## O que mudou em cinco rodadas
+## What changed in five rounds
 
-A seleção reuniu seis tarefas preditivas e quatro de otimização por critérios qualitativos de dificuldade. A amostra não estabelece uma classificação das dez provas mais difíceis do Kaggle. O [histórico](../assets/attempts.csv) contém 36 avaliações. Cada linha corresponde à solução escolhida para uma prova em uma rodada. O [placar](../assets/scoreboard.csv) usa a última nota de cada prova, inclusive quando houve regressão.
+The selection includes six predictive and four optimisation tasks chosen according to qualitative difficulty criteria. It does not establish a ranking of Kaggle's ten hardest competitions. The [history](../assets/attempts.csv) contains 36 evaluations, each corresponding to a selected solution in a competition and round. The [scorecard](../assets/scoreboard.csv) uses the last score per task, including regressions.
 
-| Rodada | Novas avaliações | Notas mantidas | Superiores | Iguais | Inferiores |
+| Round | New evaluations | Carried over | Ahead | Tied | Behind |
 |---|---:|---:|---:|---:|---:|
 | 1 | 10 | 0 | 2 | 0 | 8 |
 | 2 | 8 | 2 | 3 | 1 | 6 |
@@ -22,16 +22,16 @@ A seleção reuniu seis tarefas preditivas e quatro de otimização por critéri
 | 4 | 6 | 4 | 3 | 1 | 6 |
 | 5 | 6 | 4 | 3 | 1 | 6 |
 
-Na primeira rodada, M5 Accuracy e M5 Uncertainty superaram a referência. Na segunda, Higgs Boson também a superou e Workshop Tour empatou. As quatro notas foram mantidas nas rodadas seguintes. Da quarta para a quinta, todas as seis tentativas melhoraram sem alterar o [placar agregado](../assets/rounds.csv).
+In R1, M5 Accuracy and M5 Uncertainty exceeded the reference. In R2, Higgs Boson also exceeded it and Workshop Tour tied. All four scores were carried over. From R4 to R5, all six new attempts improved without changing the [aggregate scorecard](../assets/rounds.csv).
 
-Em 26 comparações consecutivas por prova, houve 24 melhoras. As duas regressões ocorreram no March Mania 2025. A busca em otimização permite conservar a melhor solução viável, enquanto modelos preditivos podem perder desempenho fora da validação. Além disso, as provas saíram da busca ao alcançar a meta. Essas condições limitam o uso de 24/26 como evidência sobre tentativas futuras.
+Of 26 consecutive comparisons within tasks, 24 improved. Both regressions occurred in March Mania 2025. Optimisation search can retain the best feasible solution, while predictive models may lose performance outside validation. Moreover, tasks leave the search once the target is reached. These conditions limit the use of 24/26 as evidence about future attempts.
 
-## O que merece investigação
+## Questions for investigation
 
-**Quem fez a previsão?** Em [M5 Accuracy](../assets/m5/summary.csv), o LightGBM implementado pelo agente obteve erro de 0,505859. A variante com ajuste integral pelo modelo de linguagem obteve 0,533909, pior nessa métrica. A escolha entre seis variantes usou a janela avaliada, e M5 Uncertainty reutilizou as médias de Accuracy. O estudo futuro deve isolar a contribuição da automação, a da previsão direta e a da seleção de modelos.
+**Who produced the forecast?** In [M5 Accuracy](../assets/m5/summary.csv), the LightGBM implemented by the agent attained error 0.505859. The fully language-model-adjusted variant attained 0.533909, worse on this metric. Selection among six variants used the evaluated window, and M5 Uncertainty reused the Accuracy means. Future work should isolate automation, direct forecasting and model selection.
 
-**Quanto pesa a amostra de jogos?** No [March Mania](../assets/march/scores.json), a quinta rodada superou as previsões públicas dos campeões em 4,13% das reamostragens de 2025 e 4,48% das de 2026. Essas frequências dependem dos jogos observados e das previsões fixadas. O intervalo de 95% da diferença entre as rodadas 5 e 4 incluiu zero nas duas edições.
+**How much does the game sample matter?** In [March Mania](../assets/march/scores.json), R5 beat the winners' public forecasts in 4.13% of 2025 resamples and 4.48% in 2026. The frequencies depend on observed games and fixed forecasts. The 95% interval for the difference between R5 and R4 included zero in both editions.
 
-## Próximo experimento proposto
+## Proposed next experiment
 
-Comparar pedidos em linguagem comum e instruções técnicas em sessões independentes, com as mesmas tarefas, ferramentas e orçamento. Registrar antecipadamente os critérios de seleção, congelar as previsões antes de revelar os rótulos e publicar também as falhas. Usar novas tarefas para o teste confirmatório. No conjunto atual, tratar as cinco rodadas como estudo exploratório e documentar cada intervenção humana.
+Compare everyday-language prompts and technical instructions in independent sessions using identical tasks, tools and budgets. Record selection criteria in advance, freeze predictions before revealing labels and report failures. Use new tasks for confirmatory testing. Treat the current five rounds as exploratory and document every human intervention.

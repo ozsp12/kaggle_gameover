@@ -1,37 +1,37 @@
-# Jigsaw · classificação de toxicidade
+# Jigsaw: toxicity classification
 
-O modelo da quinta rodada obteve **0,929282** em 97.320 comentários do teste privado publicado. A equipe campeã atingiu **0,947349**. A [métrica da competição](https://www.kaggle.com/competitions/jigsaw-unintended-bias-in-toxicity-classification/overview/evaluation) combina a área sob a curva ROC (AUC) global e três médias de potência de ordem −5, com peso de 25% para cada parcela. As médias agregam nove grupos de identidade, atribuindo influência maior aos grupos com AUC menor.
+The round-five model attained **0.929282** over 97,320 comments in the published private test. The winning team attained **0.947349**. The [competition metric](https://www.kaggle.com/competitions/jigsaw-unintended-bias-in-toxicity-classification/overview/evaluation) combines overall ROC AUC and three power means of order −5, each weighted 25%. The means aggregate nine identity groups and give greater influence to groups with lower AUC.
 
-## Auditoria das previsões
+## Prediction audit
 
-Execute a partir da raiz com Python 3.11 ou superior. O primeiro comando verifica a integridade dos arquivos, a seleção e a composição aritmética das notas. O segundo recalcula as métricas com o [arquivo de dados do Kaggle](https://www.kaggle.com/competitions/jigsaw-unintended-bias-in-toxicity-classification/data). Obtenha `test_private_expanded.csv` conforme as regras da competição e informe o caminho do CSV ou do ZIP. Os dois comandos usam apenas a biblioteca padrão.
+Run from the root with Python 3.11 or later. The first command checks file integrity, selection and arithmetic composition of scores. The second recalculates metrics using the [Kaggle data](https://www.kaggle.com/competitions/jigsaw-unintended-bias-in-toxicity-classification/data). Obtain `test_private_expanded.csv` under the competition rules and supply the path to the CSV or ZIP. Both commands use only the standard library.
 
 ```bash
 python src/jigsaw/check.py
-python src/jigsaw/check.py --labels /caminho/test_private_expanded.csv
+python src/jigsaw/check.py --labels /path/test_private_expanded.csv
 ```
 
-Os [resultados](../../assets/jigsaw) contêm os 539 candidatos em `validation.csv`, os IDs e previsões em `pred.csv.gz` e as notas, versões e hashes em `results.json`. O avaliador usa o limiar 0,5 para toxicidade e identidade, trata identidades ausentes como negativas e atribui meio ponto aos empates. As parcelas seguem a ordem global, subgrupo, positivos externos contra negativos do grupo (BPSN) e negativos externos contra positivos do grupo (BNSP).
+The [outputs](../../assets/jigsaw) contain 539 candidates in `validation.csv`, IDs and predictions in `pred.csv.gz`, and scores, versions and hashes in `results.json`. The evaluator uses a 0.5 threshold for toxicity and identity, treats missing identities as negatives and awards half credit to ties. The components are overall AUC, subgroup AUC, background-positive/subgroup-negative (BPSN) AUC and background-negative/subgroup-positive (BNSP) AUC.
 
-| Amostra | Comentários | Nota R5 |
+| Sample | Comments | R5 score |
 |---|---:|---:|
-| Desenvolvimento, usado na seleção | 90.299 | 0,929671 |
-| Reserva interna | 90.203 | 0,928698 |
-| Teste completo | 97.320 | 0,929282 |
-| Teste sem coincidências com o treino de 2019 | 95.652 | 0,928877 |
-| Teste sem coincidências conhecidas de 2019 e 2018 | 95.651 | 0,928876 |
+| Development, used for selection | 90,299 | 0.929671 |
+| Internal holdout | 90,203 | 0.928698 |
+| Full test | 97,320 | 0.929282 |
+| Test excluding overlaps with 2019 training | 95,652 | 0.928877 |
+| Test excluding known overlaps with 2019 and 2018 training | 95,651 | 0.928876 |
 
-Em `overlap.csv`, cada índice começa em zero e aponta para uma previsão após o cabeçalho. As máscaras registram coincidências por texto normalizado. A fonte de 2018 foi usada na auditoria do [MiniLM da rodada 4](https://huggingface.co/navodPeiris/minilm-toxic-classifier/tree/4831179af569756699fdd6132a520dcdbfe07f03). O modelo preservou a previsão anterior nas 15 coincidências conhecidas do teste com essa fonte. A lista completa dos exemplos sintéticos desse classificador segue indisponível. Somente o teste completo entra no placar.
+In `overlap.csv`, each zero-based index addresses a prediction after the header. The masks record matches by normalised text. The 2018 source was used in the audit of the [round-four MiniLM](https://huggingface.co/navodPeiris/minilm-toxic-classifier/tree/4831179af569756699fdd6132a520dcdbfe07f03). The model preserved the previous prediction on 15 known test overlaps with that source. The complete list of synthetic examples remains unavailable. Only the full test contributes to the scorecard.
 
-## Treino e seleção
+## Training and selection
 
-O ajuste dos novos modelos usou 1.624.372 comentários. Aos modelos anteriores foram acrescentados uma rede recorrente bidirecional multitarefa, um modelo de pares de palavras, intervenções no vocabulário e inferência por segmentos. O combinador gerou previsões cruzadas em quatro blocos de desenvolvimento. O candidato selecionado combinou 30% de modelos lineares com objetivo suavizado, 50% de classificadores por pares e 20% de correção por árvores. O desenvolvimento foi consultado várias vezes. As notas das rodadas anteriores eram conhecidas.
+New models were fitted on 1,624,372 comments. A bidirectional multitask recurrent network, a word-pair model, vocabulary interventions and segmented inference were added to the previous models. The combiner generated cross-validated predictions in four development blocks. The selected candidate combined 30% linear models with a smoothed objective, 50% pairwise classifiers and 20% tree-based correction. The development set was consulted repeatedly. Earlier round scores were known.
 
-O [manifesto de entradas](training/inputs.csv) identifica os arquivos intermediários por SHA-256. Os pesos, os textos, os rótulos e as matrizes históricas ficaram fora do repositório. **O retreino exige o cache das rodadas anteriores.** Com esse cache, use Linux, Python 3.12, as versões de `results.json` e g++ com C++17. A opção `--selection-only` usa também as representações da R5 já calculadas.
+The [input manifest](training/inputs.csv) identifies intermediate files by SHA-256. Weights, text, labels and historical matrices are outside the repository. **Retraining requires the previous rounds' cache.** With that cache, use Linux, Python 3.12, the versions in `results.json`, and g++ with C++17. `--selection-only` also uses already computed R5 representations.
 
 ```bash
-python src/jigsaw/training/run.py /caminho/cache /caminho/nova_execucao
-python src/jigsaw/training/run.py --selection-only /caminho/cache /caminho/nova_selecao
+python src/jigsaw/training/run.py /path/cache /path/new_run
+python src/jigsaw/training/run.py --selection-only /path/cache /path/new_selection
 ```
 
-Cada execução cria um diretório novo. Compare o SHA-256 de `r5/jigsaw/pred.csv` com `sha256.pred.csv` em `results.json`. O campo `freeze_sha256` identifica o manifesto da execução original, anterior à reorganização dos scripts. O intervalo pareado em `test.paired` usa funções de influência agrupadas por texto normalizado, condicionadas às previsões fixas. A incerteza de seleção e de retreino fica fora desse intervalo.
+Each run creates a new directory. Compare the SHA-256 of `r5/jigsaw/pred.csv` with `sha256.pred.csv` in `results.json`. `freeze_sha256` identifies the original run manifest before script reorganisation. The paired interval in `test.paired` uses influence functions grouped by normalised text, conditional on fixed predictions. Selection and retraining uncertainty are outside that interval.

@@ -1,10 +1,10 @@
-"""Teste de invariância temporal dos atributos do LightGBM.
+"""Temporal invariance test for LightGBM features.
 
-Execute na raiz do projeto com python src/causality_check.py.
-O programa usa somente treino, calendário e preços. Não lê as vendas de teste,
-não altera os dados originais e não treina o modelo. Verifica se perturbações
-específicas das vendas posteriores ao corte alteram os atributos ou a escala.
-Não constitui prova geral de ausência de vazamento ou de causalidade.
+Run from the original experiment root with python src/causality_check.py.
+The program uses only training data, calendar and prices. It neither reads test sales,
+changes the original data nor trains the model. It checks whether specific perturbations
+of sales after the cutoff alter features or scaling. This is not a general proof of
+absence of leakage or of causality.
 """
 import hashlib
 from unittest.mock import patch
@@ -20,13 +20,13 @@ def signature(a):
 
 
 def snapshot(y, meta, cal, prices, weeks, cut, training=False):
-    """Avalia uma única origem com a implementação original de feature_blocks.
+    """Evaluate a single origin with the original feature_blocks implementation.
 
-    O gerador escolhe uma série de origens semanais para treino e acrescenta
-    uma origem final para prever os 28 dias. Para isolar uma origem sem mudar
-    os cálculos, substituímos apenas a lista das datas de treino em memória.
-    A origem final é definida pelo número de dias já conhecidos. No teste de
-    treino, verificamos também que a alteração muda os rótulos escolhidos.
+    The generator selects weekly training origins and adds a final origin for
+    the 28-day forecast. To isolate an origin without changing calculations,
+    replace only the in-memory training dates. The final origin is determined
+    by the number of known days. In the training test we also check that the
+    perturbation changes the selected labels.
     """
     t = model.T if training else cut
     h = model.H
@@ -68,12 +68,12 @@ def main():
     cal = pd.read_csv(model.D / 'calendar.csv').iloc[:t + h]
     prices, weeks = model.prices(meta, cal)
     missing = (~np.isfinite(prices[:, weeks[t:t + h]])).sum()
-    print(f'Preços ausentes no horizonte final: {missing} de {h*len(meta)}.')
+    print(f'Missing prices in final horizon: {missing} of {h*len(meta)}.')
     assert missing == 0
     assert np.argmax(np.isfinite(prices), axis=1).max() <= weeks[t - 1]
     for cut, fill in [(t - h - 7*93, 0), (t - h, 1000), (t, 1000)]:
-        # Para o corte final, acrescentar 28 colunas artificiais é a única
-        # forma de alterar vendas futuras, pois o treino termina no dia 1941.
+        # At the final cutoff, adding 28 artificial columns is the only way to
+        # perturb future sales because training ends on day 1941.
         altered = np.full((len(y), t + h), fill, dtype=y.dtype)
         altered[:, :cut] = y[:, :cut]
         for training in ([True, False] if cut < t else [False]):
@@ -81,11 +81,11 @@ def main():
             reference = snapshot(y, *args)
             changed = snapshot(altered, *args)
             for a, b in zip(reference, changed, strict=True):
-                assert a[:3] == b[:3], f'Divergência nos atributos ou escala após d_{cut}'
-                # No treino, value é o rótulo. Na previsão, é a máscara de preços.
+                assert a[:3] == b[:3], f'Feature or scale discrepancy after d_{cut}'
+                # In training, value is the label; in forecasting, it is the price mask.
                 assert (a[3] != b[3]) == training
-            stage = 'treino, rótulos alterados' if training else 'previsão, 28 horizontes'
-            print(f'PASS d_{cut} ({stage}), 42 atributos e escala idênticos.')
+            stage = 'training, labels changed' if training else 'forecast, 28 horizons'
+            print(f'PASS d_{cut} ({stage}), 42 identical features and identical scaling.')
         del altered
 
 
