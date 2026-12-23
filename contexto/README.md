@@ -8,7 +8,7 @@ The researcher has machine-learning experience and simulated a novice user. The 
 
 - To conduct a round, audit results or update documentation, follow the [execution protocol](SKILL.md).
 - For external scientific review, use the [brief prepared for Claude](resumo_para_claude.md). The document of 18 December 2026 records the evidence and reviewer questions. The review remains pending.
-- For figures and methods, consult the [technical documentation](../README.md), [code](../src/) and [model outputs](../assets/).
+- For figures and methods, consult the [technical documentation](../docs/README.md), [code](../src/) and [model outputs](../assets/).
 
 ## What changed in five rounds
 

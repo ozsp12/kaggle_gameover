@@ -5,7 +5,7 @@ description: Conduct Kaggle Game Over work when the user requests a new round, s
 
 # Kaggle Game Over
 
-Read the [background](README.md) and [technical documentation](../README.md). Run commands from the repository root. Identify the starting commit and last validated round. Distinguish three requests.
+Read the [background](README.md) and [technical documentation](../docs/README.md). Run commands from the repository root. Identify the starting commit and last validated round. Distinguish three requests.
 
 - **Audit or summary:** check existing evidence without retraining or creating a round.
 - **New round:** record the experimental design, run only the requested tasks, and validate results before updating the scorecard.
