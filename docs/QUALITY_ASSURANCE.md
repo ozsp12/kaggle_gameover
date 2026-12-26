@@ -10,7 +10,7 @@ The quality-assurance (QA) layer verifies the consistency of the released resear
 | Regression and reporting | All 36 task-round records, 10 reference scores, per-round tallies, direction and relative margin, last attempt, scorecard and paper table | Numerical consistency of the release. |
 | Selection integrity | M5 post-scoring best vs. exported hybrid; both final tallies | Detects a specific reporting discrepancy; does not establish selection chronology independently. |
 | Module audit | Seven original checkers via `src/verify.py` | Recomputes retained scores or constraints to the extent supported by available data. |
-| Bibliography | Enumerate bibliography items and DOI links, follow resolvers and inspect registration metadata where needed | Network-dependent identifier/link checks; no automatic verification of citation support. |
+| Bibliography | Check BibTeX and manuscript consistency, follow DOI resolvers, inspect registry metadata, and verify the alternative PDF | Network-dependent identifier/link checks; no automatic verification of citation support. |
 
 The [test directory](../tests/README.md) contains deterministic unit and regression tests and a runner. Execute:
 
@@ -20,7 +20,7 @@ python tests/run_qa.py --full
 python tests/run_qa.py --full --dois
 ~~~
 
-The runner writes machine-readable status, runtime, exit codes and separate logs under `build/qa/`. The default scope uses the standard library and does not contact the network. Full mode requires the pinned audit dependencies. DOI checks are explicitly opt-in and do not require Kaggle credentials. The checked-in [local QA record](qa_report.md) documents the initial release checks and their limitations.
+The runner writes machine-readable status, runtime, exit codes and separate logs under `build/qa/`. The default scope uses the standard library and does not contact the network. Full mode requires the pinned audit dependencies. DOI checks are explicitly opt-in and do not require Kaggle credentials. The checked-in [local QA record](qa_report.md) documents the release and follow-up checks. [Reference audit artifacts](../paper/references/README.md) preserve automated and manually reported access separately.
 
 ## Release criteria
 

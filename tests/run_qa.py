@@ -24,7 +24,7 @@ def main():
         ("regression_tests", ["-m", "unittest", "discover", "-s", "tests", "-v"], True),
         ("scoreboard_replay", ["src/scoreboard.py"], True),
         ("module_audit", ["src/verify.py"], args.full),
-        ("doi_resolution", ["paper/check_dois.py", "--output", str(out / "doi_audit.csv")], args.dois),
+        ("doi_resolution", ["paper/references/check_dois.py", "--output", str(out / "doi_audit.csv")], args.dois),
     ]
     results = []
     for label, command, enabled in stages:
