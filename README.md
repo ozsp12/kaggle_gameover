@@ -33,6 +33,7 @@ I work with machine learning, but for this experiment I deliberately used simple
 
 ## Explore the project
 
+- **Research article (version 16):** [Agentic Capability in Machine Learning Competitions — PDF](docs/Kaggle_Game_Over_Article_v16.pdf) · [LaTeX source](docs/Kaggle_Game_Over_Article_v16.tex).
 - **[Competition guide (PDF)](docs/Kaggle_Game_Over_Competitions_Techniques_and_Results.pdf)** — what each challenge asks, methods, metrics and results.
 - [Executive report (PDF)](docs/Kaggle_Game_Over_Short_Report.pdf) — a two-page summary.
 - [Technical documentation](docs/README.md) — methodology, experimental history, scientific observations, module checks and reproduction instructions.
