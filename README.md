@@ -2,17 +2,19 @@
 
 ![Kaggle Game Over — AI agent versus Kaggle competition winners](docs/cover.jpg)
 
-## Can an AI agent beat Kaggle's competition winners?
+## Research objective
 
-> **The challenge (prompt, paraphrased):** "Find ten major Kaggle challenges, try to beat their winners and show me the results."
+This project investigates the agentic capabilities of a conversational AI platform in the execution of end-to-end machine learning and mathematical optimization workflows. The central question is whether high-level natural-language instructions are sufficient for an agent to formulate computational tasks, select methods, implement solutions, execute experiments, evaluate outcomes, and document its findings.
 
-I work with machine learning, but for this experiment I deliberately used simple prompts, as if I were a novice. I let ChatGPT choose the algorithms, write the code, run the models and improve its solutions. The selected challenges span forecasting, classification and mathematical optimisation.
+Ten historical Kaggle competitions were selected as a retrospective test environment. Their established evaluation metrics and winning scores provide reference points for assessing the solutions produced by the agent, rather than serving as the primary research objective.
 
-**10 challenges · 5 rounds · 36 evaluations**
+The human investigator provided high-level instructions, directed successive experimental rounds, and made methodological and editorial decisions without prescribing specific learning algorithms or implementation strategies. ChatGPT generated the experimental code, conducted the analyses, and drafted the research note, which received critical review from Claude.
 
-## The results
+**Experimental scope:** 10 competitions · 5 rounds · 36 evaluations.
 
-**3 ahead of the historical winner · 1 tie · 6 behind**
+## Experimental results
+
+**Reported retrospective comparison:** 3 scores superior to the historical winning reference · 1 tie · 6 inferior scores.
 
 ![Kaggle Game Over: relative margins against historical winning scores for all ten competitions](docs/scorecard.png)
 
@@ -29,7 +31,9 @@ I work with machine learning, but for this experiment I deliberately used simple
 | [Workshop Tour](https://www.kaggle.com/c/santa-workshop-tour-2019) | Family scheduling | Total cost ↓ | 68,888.043 | 68,888.043 | **0.00%** |
 | [Santa 2025](https://www.kaggle.com/c/santa-2025) | Geometric packing | Normalised area ↓ | 68.781235 | 69.688323 | -1.32% |
 
-↓ Lower is better. ↑ Higher is better. A positive relative margin favours the agent. These are retrospective local comparisons with historical winning scores, not official Kaggle rankings. The M5 Accuracy result uses the best evaluated candidate; using its exported forecast changes the overall result to **2 ahead, 1 tie and 7 behind**.
+↓ Lower is better. ↑ Higher is better. A positive relative margin favors the agent. These scores represent local retrospective comparisons, not official Kaggle rankings. For M5 Accuracy, the reported candidate was selected after scoring; using the exported forecast instead yields **2 superior scores, 1 tie, and 7 inferior scores**.
+
+The availability of released outcomes and some winning solutions or outputs, as well as the absence of an independent prospective evaluation, limits the interpretation of these results. The study therefore documents aspects of agentic workflow execution and evaluation integrity rather than establishing prospective competitive superiority.
 
 ## Explore the project
 
