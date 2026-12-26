@@ -1,5 +1,13 @@
 # Kaggle Game Over
 
+## Research paper
+
+**[Agentic Capability in Machine Learning Competitions: A Retrospective Case Study under Possible Contamination](paper/Kaggle_Game_Over_Article_v16.pdf)**
+
+AI-generated research note by ChatGPT (OpenAI), with critical review by Claude (Anthropic). Experiment conception and editorial direction: Osvaldo L. Santos-Pereira.
+
+**[Read the full paper (PDF)](paper/Kaggle_Game_Over_Article_v16.pdf)** · [LaTeX source](paper/Kaggle_Game_Over_Article_v16.tex) · [BibTeX](paper/references/references.bib) · [QA report](docs/qa_report.md)
+
 ![Kaggle Game Over — AI agent versus Kaggle competition winners](assets/figures/cover.jpg)
 
 ## Research objective
@@ -31,7 +39,6 @@ Kaggle Game Over investigates the agentic capabilities of a conversational AI pl
 
 ## Explore the project
 
-- **Research article (version 16):** [Agentic Capability in Machine Learning Competitions — PDF](paper/Kaggle_Game_Over_Article_v16.pdf) · [LaTeX source](paper/Kaggle_Game_Over_Article_v16.tex).
 - **[Competition guide (PDF)](docs/Kaggle_Game_Over_Competitions_Techniques_and_Results.pdf)** — what each challenge asks, methods, metrics and results.
 - [Executive report (PDF)](docs/Kaggle_Game_Over_Short_Report.pdf) — a two-page summary.
 - [Technical documentation](docs/README.md) — [machine learning pipeline](docs/ML_PIPELINE.md), [reproduction guide](docs/REPRODUCIBILITY.md), and [quality assurance](docs/QUALITY_ASSURANCE.md).
