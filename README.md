@@ -1,14 +1,10 @@
 # Kaggle Game Over
 
-![Kaggle Game Over — AI agent versus Kaggle competition winners](docs/cover.jpg)
+![Kaggle Game Over — AI agent versus Kaggle competition winners](assets/figures/cover.jpg)
 
 ## Research objective
 
-This project investigates the agentic capabilities of a conversational AI platform in the execution of end-to-end machine learning and mathematical optimization workflows. The central question is whether high-level natural-language instructions are sufficient for an agent to formulate computational tasks, select methods, implement solutions, execute experiments, evaluate outcomes, and document its findings.
-
-Ten historical Kaggle competitions were selected as a retrospective test environment. Their established evaluation metrics and winning scores provide reference points for assessing the solutions produced by the agent, rather than serving as the primary research objective.
-
-The human investigator provided high-level instructions, directed successive experimental rounds, and made methodological and editorial decisions without prescribing specific learning algorithms or implementation strategies. ChatGPT generated the experimental code, conducted the analyses, and drafted the research note, which received critical review from Claude.
+Kaggle Game Over investigates the agentic capabilities of a conversational AI platform in the execution of end-to-end machine learning and mathematical optimization workflows, from translating high-level natural-language instructions into computational tasks to implementing models, evaluating solutions, and documenting findings. Ten historical Kaggle competitions serve as a retrospective experimental environment: their established metrics and winning scores provide reference points, but competitive performance is not the primary research objective. The human investigator defined the goals, directed successive rounds, and made methodological and editorial decisions without prescribing specific model architectures or algorithms. ChatGPT conducted the computational work and drafted the research note, which received critical review from Claude.
 
 **Experimental scope:** 10 competitions · 5 rounds · 36 evaluations.
 
@@ -16,7 +12,7 @@ The human investigator provided high-level instructions, directed successive exp
 
 **Reported retrospective comparison:** 3 scores superior to the historical winning reference · 1 tie · 6 inferior scores.
 
-![Kaggle Game Over: relative margins against historical winning scores for all ten competitions](docs/scorecard.png)
+![Kaggle Game Over: relative margins against historical winning scores for all ten competitions](assets/figures/scorecard.png)
 
 | Competition | Problem | Metric | Winning score | AI agent | Margin |
 |---|---|---|---:|---:|---:|
@@ -27,21 +23,21 @@ The human investigator provided high-level instructions, directed successive exp
 | [March Mania 2025](https://www.kaggle.com/c/march-machine-learning-mania-2025) | Basketball predictions | Brier ↓ | 0.104115 | 0.115759 | -11.18% |
 | [March Mania 2026](https://www.kaggle.com/c/march-machine-learning-mania-2026) | Basketball predictions | Brier ↓ | 0.109745 | 0.123998 | -12.99% |
 | [Stolen Sleigh](https://www.kaggle.com/c/santas-stolen-sleigh) | Delivery routing | WRW / 10⁹ ↓ | 12.384507 | 12.399628 | -0.12% |
-| [Prime Paths](https://www.kaggle.com/c/traveling-santa-2018-prime-paths) | Travelling salesman | Distance / 10⁶ ↓ | 1.513747 | 1.514654 | -0.06% |
+| [Prime Paths](https://www.kaggle.com/c/traveling-santa-2018-prime-paths) | Traveling salesman | Distance / 10⁶ ↓ | 1.513747 | 1.514654 | -0.06% |
 | [Workshop Tour](https://www.kaggle.com/c/santa-workshop-tour-2019) | Family scheduling | Total cost ↓ | 68,888.043 | 68,888.043 | **0.00%** |
-| [Santa 2025](https://www.kaggle.com/c/santa-2025) | Geometric packing | Normalised area ↓ | 68.781235 | 69.688323 | -1.32% |
+| [Santa 2025](https://www.kaggle.com/c/santa-2025) | Geometric packing | Normalized area ↓ | 68.781235 | 69.688323 | -1.32% |
 
-↓ Lower is better. ↑ Higher is better. A positive relative margin favors the agent. These scores represent local retrospective comparisons, not official Kaggle rankings. For M5 Accuracy, the reported candidate was selected after scoring; using the exported forecast instead yields **2 superior scores, 1 tie, and 7 inferior scores**.
-
-The availability of released outcomes and some winning solutions or outputs, as well as the absence of an independent prospective evaluation, limits the interpretation of these results. The study therefore documents aspects of agentic workflow execution and evaluation integrity rather than establishing prospective competitive superiority.
+↓ Lower is better. ↑ Higher is better. A positive relative margin favors the agent. These scores represent local retrospective comparisons, not official Kaggle rankings. For M5 Accuracy, the reported candidate was selected after scoring; using the exported forecast instead yields **2 superior scores, 1 tie, and 7 inferior scores**. The availability of released outcomes and some winning solutions or outputs, as well as the absence of an independent prospective evaluation, limits the interpretation of these results. The study therefore documents aspects of agentic workflow execution and evaluation integrity rather than establishing prospective competitive superiority.
 
 ## Explore the project
 
-- **Research article (version 16):** [Agentic Capability in Machine Learning Competitions — PDF](docs/Kaggle_Game_Over_Article_v16.pdf) · [LaTeX source](docs/Kaggle_Game_Over_Article_v16.tex).
+- **Research article (version 16):** [Agentic Capability in Machine Learning Competitions — PDF](paper/Kaggle_Game_Over_Article_v16.pdf) · [LaTeX source](paper/Kaggle_Game_Over_Article_v16.tex).
 - **[Competition guide (PDF)](docs/Kaggle_Game_Over_Competitions_Techniques_and_Results.pdf)** — what each challenge asks, methods, metrics and results.
 - [Executive report (PDF)](docs/Kaggle_Game_Over_Short_Report.pdf) — a two-page summary.
-- [Technical documentation](docs/README.md) — methodology, experimental history, scientific observations, module checks and reproduction instructions.
-- [Source code](src/) · [Experimental outputs](assets/) · [Scorecard (CSV)](docs/scorecard.csv)
+- [Technical documentation](docs/README.md) — [machine learning pipeline](docs/ML_PIPELINE.md), [reproduction guide](docs/REPRODUCIBILITY.md), and [quality assurance](docs/QUALITY_ASSURANCE.md).
+- [Research context](context/README.md) · [Research workflow skill](skills/research-workflow/SKILL.md) · [ML pipeline engineering skill](skills/ml-pipeline-engineering/SKILL.md).
+- [Scientific paper and reference validation](paper/README.md) · [Automated tests](tests/README.md).
+- [Source code](src/) · [Experimental outputs](assets/) · [Scorecard (CSV)](assets/figures/scorecard.csv)
 
 ## About the Author
 

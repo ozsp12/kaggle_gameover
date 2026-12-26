@@ -2,25 +2,27 @@
 
 [← Back to project overview](../README.md)
 
-Under what conditions can modelling assisted by a language model match or exceed the winning score of a Kaggle competition? This repository tracks five rounds across ten forecasting, classification and optimisation competitions, combining statistical algorithms, neural networks, mathematical programming and combinatorial search.
+This documentation describes the technical execution of ten historical tasks, including forecasting, classification, and mathematical optimization, and distinguishes implementation records from independent evidence of generalization. The experiment used a human-directed conversational agent, which selected methods, implemented code, evaluated candidates, and revised solutions in response to high-level instructions. The investigator directed the scope, stopping decisions, and additional analyses without prescribing the algorithms. The archive contains 36 task-round evaluations over five rounds; the scientific interpretation is given in the [research note](../paper/Kaggle_Game_Over_Article_v16.pdf).
 
-The experiment investigates how much of the technical execution of complex data science projects can be delegated to an AI agent. The researcher, although experienced in machine learning, deliberately gave everyday-language instructions resembling those of a novice user, without prescribing architectures or algorithms. The agent chose the methods, implemented the code, ran evaluations and refined solutions in response to requests for further attempts. The archive records 36 evaluations in five rounds.
+## Technical guides
 
-A representative prompt, paraphrased: “Find ten major Kaggle challenges, try to beat their winners, document the methods and report the results.”
+- [Machine learning and optimization pipeline](ML_PIPELINE.md): stages, inputs, models, evaluation, and retained outputs.
+- [Reproduction guide](REPRODUCIBILITY.md): commands, dependencies, and limitations by module.
+- [Quality assurance](QUALITY_ASSURANCE.md): automated checks, expected artifacts, and release criteria.
 
 **[Competition, techniques and results guide (PDF, five pages)](Kaggle_Game_Over_Competitions_Techniques_and_Results.pdf)** · [Executive report (PDF, two pages)](Kaggle_Game_Over_Short_Report.pdf) · [Markdown edition](Kaggle_Game_Over_Short_Report.md)
 
 **Round 5 · 17 December 2026**
 
-The comparisons produced **three better scores, one tie and six worse scores**. All six new attempts in the last round improved upon round four. In Prime Paths, the cost was only 0.05987% above the winner's.
+The reported retrospective comparison produced **three better scores, one tie, and six worse scores**; the exported M5 forecast changes this to two, one, and seven. All six new attempts in the last round improved upon round four. In Prime Paths, the cost was only 0.05987% above the winner's.
 
-[English scorecard (CSV)](scorecard.csv) · [English scorecard (PNG)](scorecard.png) · [Original archived graphical report (Portuguese)](../assets/Kaggle_rodada_5.png) · [Archived scorecard](../assets/scoreboard.csv) · [36 evaluations](../assets/attempts.csv) · [Source code](../src/) · [Model outputs](../assets/)
+[English scorecard (CSV)](../assets/figures/scorecard.csv) · [English scorecard (PNG)](../assets/figures/scorecard.png) · [Original archived graphical report (Portuguese)](../assets/Kaggle_rodada_5.png) · [Archived scorecard](../assets/scoreboard.csv) · [36 evaluations](../assets/attempts.csv) · [Source code](../src/) · [Model outputs](../assets/)
 
-[Project background](../contexto/README.md) · [Round protocol](../contexto/SKILL.md) · [Scientific review brief for Claude](../contexto/resumo_para_claude.md)
+[Project background](../context/README.md) · [Round protocol](../skills/research-workflow/SKILL.md) · [Scientific review brief for Claude](../context/claude_review_brief.md)
 
 ## Results
 
-Comparisons use the last recorded attempt per competition. R identifies the round that produced the score. Arrows indicate the direction of improvement. Comparisons are made before rounding.
+Comparisons use the last recorded attempt per competition, except that M5 Accuracy reports the post-scoring best candidate rather than the exported forecast. R identifies the round that produced the score. Arrows indicate the direction of improvement. Comparisons are made before rounding.
 
 | Competition | Metric | Winner | Project | R | Result |
 |---|---|---:|---:|:---:|---|
@@ -28,7 +30,7 @@ Comparisons use the last recorded attempt per competition. R identifies the roun
 | [M5 Uncertainty](https://www.kaggle.com/competitions/m5-forecasting-uncertainty) | ↓ WSPL | 0.154200 | **0.143032** | 1 | Ahead |
 | [Higgs Boson](https://www.kaggle.com/competitions/higgs-boson) | ↑ AMS | 3.805812 | **3.882502** | 2 | Ahead |
 | [Santa's Workshop Tour](https://www.kaggle.com/competitions/santa-workshop-tour-2019) | ↓ Total cost | 68,888.043432 | **68,888.043432** | 2 | Tie |
-| [Prime Paths](https://www.kaggle.com/competitions/traveling-santa-2018-prime-paths) | ↓ Penalised distance | 1,513,747.36 | 1,514,653.67 | 5 | Behind |
+| [Prime Paths](https://www.kaggle.com/competitions/traveling-santa-2018-prime-paths) | ↓ Penalized distance | 1,513,747.36 | 1,514,653.67 | 5 | Behind |
 | [Santa's Stolen Sleigh](https://www.kaggle.com/competitions/santas-stolen-sleigh) | ↓ WRW | 12,384,507,107.55 | 12,399,628,213.94 | 5 | Behind |
 | [Santa 2025](https://www.kaggle.com/competitions/santa-2025) | ↓ ∑ Lₙ²/n | 68.781235 | 69.688323 | 5 | Behind |
 | [Jigsaw](https://www.kaggle.com/competitions/jigsaw-unintended-bias-in-toxicity-classification) | ↑ Bias AUC | 0.947349 | 0.929282 | 5 | Behind |
@@ -73,23 +75,23 @@ Place the following five files in a local `data/` directory and run `python src/
 - [Prime Paths](https://www.kaggle.com/competitions/traveling-santa-2018-prime-paths/data): `cities.csv`
 - [Stolen Sleigh](https://www.kaggle.com/competitions/santas-stolen-sleigh/data): `gifts.csv`
 
-Full retraining and search have their own requirements. M5 and Higgs include training runners. Jigsaw requires earlier representations and weights. March Mania starts from historical predictions and fitted parameters. Optimisation modules preserve final solutions and selected search stages. Additional dependencies, including C++17, are documented in each module.
+Full retraining and search have their own requirements. M5 and Higgs include training runners. Jigsaw requires earlier representations and weights. March Mania starts from historical predictions and fitted parameters. Optimization modules preserve final solutions and selected search stages. Additional dependencies, including C++17, are documented in each module.
 
 ## Scientific interpretation
 
 **Unit of analysis.** An attempt is the evaluation of a selected solution for a competition and round. Validation tables separately record the candidates evaluated during selection. The [score trajectory](../assets/rounds.csv) separates new attempts from carried-over scores: ten in R1, eight in R2 and six in each subsequent round. For instance, March Mania 2025 reached Brier 0.112258 in R3 and 0.115759 in R5. The scorecard retains R5 despite its higher error.
 
-**Selection and generalisation.** The best of six M5 Accuracy candidates was identified on the evaluated window. LightGBM without language-model adjustment attained WRMSSE 0.505859; the full hybrid attained 0.533909. The favourable result cannot be attributed to the language-model adjustment. Using the exported hybrid forecast as the project reference gives an alternative scorecard of **two ahead, one tie and seven behind**. The executive report presents both interpretations. M5 Uncertainty reuses the means of the point forecasts, so the two results are dependent.
+**Selection and generalization.** The best of six M5 Accuracy candidates was identified on the evaluated window. LightGBM without language-model adjustment attained WRMSSE 0.505859; the full hybrid attained 0.533909. The favorable result cannot be attributed to the language-model adjustment. Using the exported hybrid forecast as the project reference gives an alternative scorecard of **two ahead, one tie and seven behind**. The executive report presents both interpretations. M5 Uncertainty reuses the means of the point forecasts, so the two results are dependent.
 
 The R5 predictions for Jigsaw and March Mania were fixed before calculating the final scores, although earlier round scores were known. Basketball's paired bootstrap resamples the same games for every model with 200,000 replicates per edition. R5 outperformed the winners' public forecasts in 4.13% of the 2025 replicates and 4.48% of 2026. The 95% intervals of the Brier difference between R5 and R4 include zero in both seasons. These frequencies are conditional on the observed games.
 
-**Optimisation.** On a fixed instance, successive feasible solutions can be evaluated by the objective itself. The Workshop tie illustrates that distinct allocations may have the same cost. For other searches, the difference from the champion measures the remaining gap to a known reference, not a bound on the global optimum.
+**Optimization.** On a fixed instance, successive feasible solutions can be evaluated by the objective itself. The Workshop tie illustrates that distinct allocations may have the same cost. For other searches, the difference from the champion measures the remaining gap to a known reference, not a bound on the global optimum.
 
 ## Historical archive and future rounds
 
-Round 5 is an immutable experimental record. The original PNG, machine-readable labels and paths in the historical assets are preserved to maintain checksums, compatibility and reproducibility. The English documentation and scorecard ([CSV](scorecard.csv), [PNG](scorecard.png)) are display translations, not altered evaluations.
+Round 5 is an immutable experimental record. The original PNG, machine-readable labels and paths in the historical assets are preserved to maintain checksums, compatibility and reproducibility. The English documentation and scorecard ([CSV](../assets/figures/scorecard.csv), [PNG](../assets/figures/scorecard.png)) are display translations, not altered evaluations.
 
-For future rounds, record the selection rule and inputs before evaluation, identify outputs by SHA-256 and retain regressions in the history. In predictive tasks, keep validation separate from final scoring. For optimisation, preserve the complete solution and independent constraint verification.
+For future rounds, record the selection rule and inputs before evaluation, identify outputs by SHA-256 and retain regressions in the history. In predictive tasks, keep validation separate from final scoring. For optimization, preserve the complete solution and independent constraint verification.
 
 ## References
 
